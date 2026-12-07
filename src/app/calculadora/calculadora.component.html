@@ -1,0 +1,37 @@
+<main class="page">
+  <section class="calculator" aria-label="Calculadora">
+    <header class="calculator__header">
+      <div>
+        <p class="eyebrow">CÁLCULO RÁPIDO</p>
+        <h1>Calculadora</h1>
+      </div>
+      <span class="calculator__badge" aria-hidden="true">⌗</span>
+    </header>
+
+    <div class="display" aria-live="polite" aria-atomic="true">
+      <span class="display__label">RESULTADO</span>
+      <output class="display__value">{{ calculator.display() }}</output>
+      @if (calculator.errorMessage()) {
+        <span class="display__error" role="alert">{{ calculator.errorMessage() }}</span>
+      }
+    </div>
+
+    <div class="keypad" aria-label="Teclas de la calculadora">
+      @for (button of buttons; track button.label) {
+        <button
+          type="button"
+          class="key"
+          [class.key--operator]="button.type === 'operator'"
+          [class.key--clear]="button.type === 'clear'"
+          [class.key--equals]="button.type === 'equals'"
+          [attr.aria-label]="button.label === 'C' ? 'Borrar todo' : button.label"
+          (click)="pressButton(button.label, button.type)"
+        >
+          {{ button.label === 'C' ? 'AC' : button.label }}
+        </button>
+      }
+    </div>
+
+    <p class="calculator__hint">Operaciones básicas · Usa AC para empezar de nuevo</p>
+  </section>
+</main>

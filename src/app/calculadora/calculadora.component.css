@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #172033;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 12% 15%, rgb(91 123 255 / 13%), transparent 32%),
+    radial-gradient(ellipse at 90% 88%, rgb(77 208 190 / 13%), transparent 30%),
+    #f4f6fb;
+}
+
+.calculator {
+  width: min(100%, 380px);
+  padding: 30px;
+  border: 1px solid rgb(226 231 242 / 85%);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(34 48 82 / 12%);
+}
+
+.calculator__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.eyebrow,
+.display__label {
+  margin: 0;
+  color: #8791a6;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 6px 0 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.045em;
+}
+
+.calculator__badge {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf1ff;
+  color: #5268d8;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.display {
+  display: flex;
+  min-height: 126px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 20px 22px;
+  border: 1px solid #e8ebf3;
+  border-radius: 19px;
+  background: #f8f9fc;
+}
+
+.display__value {
+  max-width: 100%;
+  overflow: hidden;
+  color: #202b43;
+  font-size: clamp(2rem, 11vw, 3.25rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display__error {
+  color: #c73f55;
+  font-size: 0.75rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.key {
+  min-height: 62px;
+  border: 0;
+  border-radius: 17px;
+  background: #f1f3f8;
+  color: #27334c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.key:hover {
+  background: #e8ebf4;
+  transform: translateY(-1px);
+}
+
+.key:active {
+  transform: translateY(1px);
+}
+
+.key:focus-visible {
+  outline: 3px solid #8392f5;
+  outline-offset: 3px;
+}
+
+.key--operator {
+  background: #edf0ff;
+  color: #5268d8;
+  font-size: 1.45rem;
+}
+
+.key--operator:hover {
+  background: #e0e5ff;
+}
+
+.key--clear {
+  background: #fff0ed;
+  color: #d65b47;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.key--clear:hover {
+  background: #ffe4df;
+}
+
+.key--equals {
+  background: #586fe0;
+  color: white;
+  font-size: 1.5rem;
+  box-shadow: 0 8px 18px rgb(88 111 224 / 24%);
+}
+
+.key--equals:hover {
+  background: #475fce;
+}
+
+.calculator__hint {
+  margin: 20px 0 0;
+  color: #929bad;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .calculator {
+    padding: 24px 20px;
+  }
+
+  .keypad {
+    gap: 9px;
+  }
+
+  .key {
+    min-height: 58px;
+    border-radius: 15px;
+  }
+}
